@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪QUIMICA ALBARITO - Ejercicio Quimicos</title>
+    <style>
+        :root {
+            --igualacion: #f39c12; --estequio: #3498db; --nomen: #9b59b6;
+            --dark-panel: rgba(15, 23, 42, 0.8); --success: #2ecc71; --warning: #f1c40f;
+            --bg-deep: #0f172a;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: var(--bg-deep);
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+            color: #e2e8f0; margin: 0; overflow-x: hidden; 
+        }
+
+        #pantalla-inicio {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 100vh; text-align: center; padding: 20px;
+        }
+        .intro-card { 
+            background: var(--dark-panel); padding: 50px; border-radius: 30px; 
+            backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1);
+            max-width: 700px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+        .btn-inicio { 
+            background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; border: none; 
+            padding: 20px 60px; border-radius: 50px; font-size: 1.5rem; font-weight: bold; 
+            cursor: pointer; transition: 0.4s; margin-top: 30px;
+        }
+
+        #vista-menu { display: none; flex-direction: column; align-items: center; padding: 50px 20px; min-height: 100vh; }
+        .grid-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; width: 100%; max-width: 900px; margin-top: 30px; }
+        .btn-main { padding: 50px 20px; border: none; border-radius: 20px; color: white; font-weight: bold; cursor: pointer; transition: 0.3s; font-size: 1.2rem; border: 1px solid rgba(255,255,255,0.1); }
+
+        #vista-trabajo { display: none; padding: 40px; max-width: 1000px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .btn-volver { background: #ef4444; color: white; border: none; padding: 12px 25px; border-radius: 12px; cursor: pointer; font-weight: bold; }
+        .guia-caja { background: rgba(241, 196, 15, 0.1); border-left: 5px solid var(--warning); padding: 20px; border-radius: 12px; margin-bottom: 20px; color: #fef08a; }
+        .search-section { background: rgba(30, 41, 59, 0.7); padding: 25px; border-radius: 20px; display: flex; gap: 15px; border: 1px solid rgba(255,255,255,0.1); }
+        input { flex: 1; padding: 15px; border: 1px solid #475569; border-radius: 12px; background: #0f172a; color: white; font-size: 1.1rem; }
+        
+        .resultado { background: var(--dark-panel); padding: 40px; border-radius: 25px; margin-top: 30px; border: 1px solid rgba(255,255,255,0.1); animation: fadeIn 0.5s ease-out; }
+        .box-res { background: #020617; color: var(--success); padding: 25px; border-radius: 15px; text-align: center; font-size: 2.2rem; font-weight: bold; margin: 20px 0; border: 1px solid #1e293b; }
+        .paso { padding: 15px; margin-bottom: 12px; border-left: 4px solid var(--estequio); background: rgba(255,255,255,0.03); border-radius: 8px; line-height: 1.5; }
+        
+        #historial { margin-top: 50px; width: 100%; max-width: 800px; }
+        .historial-item { 
+            background: rgba(30, 41, 59, 0.5); padding: 15px 25px; border-radius: 12px; 
+            margin-bottom: 10px; display: flex; justify-content: space-between; 
+            border: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: 0.2s;
+        }
+        .historial-item:hover { background: rgba(60, 100, 200, 0.3); transform: translateX(10px); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio">
+        <div class="intro-card">
+            <h1 style="font-size: 3.5rem; margin-bottom: 15px; background: linear-gradient(to right, #60a5fa, #3498db); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">🧪QUIMICA ALBARITO</h1>
+            <p style="font-size: 1.3rem; color: #94a3b8; line-height: 1.8;">Bienvenido a la plataforma más completa para el análisis de reacciones. No resolveremos ejercicios en solitario; te enseñamos el proceso lógico detrás de cada resultado. Si buscas precisión en Nomenclatura, Igualación y Estequiometría , estás en el lugar correcto..</p>
+            <button class="btn-inicio" onclick="comenzar()">COMENZAR</button>
+        </div>
+    </div>
+
+    <div id="vista-menu">
+        <h2 style="font-size: 2rem;">Escoge problema</h2>
+        <div class="grid-menu">
+            <button class="btn-main" style="background: var(--igualacion);" onclick="irAPagina('Igualación')">IGUALACIÓN</button>
+            <button class="btn-main" style="background: var(--estequio);" onclick="irAPagina('Estequiometría')">ESTEQUIOMETRÍA</button>
+            <button class="btn-main" style="background: var(--nomen);" onclick="irAPagina('Nomenclatura')">NOMENCLATURA</button>
+        </div>
+        <div id="historial">
+            <h3 style="color: #94a3b8; border-bottom: 1px solid #334155; padding-bottom: 10px;">🕒 Historial de Consultas</h3>
+            <div id="lista-historial"></div>
+        </div>
+    </div>
+
+    <div id="vista-trabajo">
+        <div class="header">
+            <h2 id="titulo-seccion">SECCIÓN</h2>
+            <button class="btn-volver" onclick="irAMenu()">VOLVER</button>
+        </div>
+        <div class="guia-caja" id="guia-instruccion"></div>
+        <div class="search-section">
+            <input type="text" id="busqueda" spellcheck="false" placeholder="Escriba aquí...">
+            <button onclick="resolver()" style="background:var(--success); color:white; border:none; padding:12px 30px; border-radius:12px; cursor:pointer; font-weight:bold;">RESOLVER</button>
+        </div>
+        <div id="area-resultado"></div>
+    </div>
+
+    <script>
+       const DB_IGUALACION = {
+            "cu(no3)2+no2+h2o->cu+hno3": { 
+                m: "MÉTODO REDOX", 
+                r: "1Cu(NO3)2 + 2NO2 + 2H2O → 1Cu + 4HNO3", 
+                p: [
+                    "<b>1. Estados de Oxidación:</b> El Cobre pasa de +2 en el nitrato a 0 (metálico). El Nitrógeno en el NO₂ es +4 y pasa a +5 en el HNO₃.",
+                    "<b>2. Semirreacciones:</b> Cu⁺² + 2e⁻ → Cu⁰ (Reducción) | N⁺⁴ → N⁺⁵ + 1e⁻ (Oxidación).",
+                    "<b>3. Intercambio de Electrones:</b> Multiplicamos la semirreacción del Nitrógeno por 2 para igualar electrones perdidos y ganados.",
+                    "<b>4. Ajuste Final:</b> Se transfieren los coeficientes a la ecuación y se verifica el balance de Hidrógenos y Oxígenos."
+                ] 
+            },
+            "mncl2+cl2+kcl+h2o->kmno4+hcl": { 
+                m: "MÉTODO REDOX", 
+                r: "2MnCl2 + 5Cl2 + 2KCl + 8H2O → 2KMnO4 + 16HCl", 
+                p: [
+                    "<b>1. Agentes:</b> El Manganeso (Mn⁺²) se oxida a Mn⁺⁷. El Cloro molecular (Cl₂⁰) se reduce a Cl⁻¹.",
+                    "<b>2. Semirreacciones:</b> Mn⁺² → Mn⁺⁷ + 5e⁻ | Cl₂⁰ + 2e⁻ → 2Cl⁻¹.",
+                    "<b>3. Balance de carga:</b> Cruzamos los electrones: 2 para el Mn y 5 para el Cl₂.",
+                    "<b>4. Verificación:</b> Se ajustan los Cloros totales (16 en productos) y se balancea el agua con los Oxígenos del permanganato."
+                ] 
+            },
+            "nh3->n2+h2": { 
+                m: "MÉTODO POR TANTEO", 
+                r: "2NH3 → 1N2 + 3H2", 
+                p: [
+                    "<b>1. Nitrógeno:</b> Hay 2 N en productos, colocamos un 2 frente al NH₃.",
+                    "<b>2. Hidrógeno:</b> Al poner el 2, tenemos 6 H en reactivos (2x3).",
+                    "<b>3. Ajuste Final:</b> Colocamos un 3 frente al H₂ para tener 6 H también en productos."
+                ] 
+            },
+            "mnso4+co2+k2so4+h2o->kmno4+h2c2o4+h2so4": { 
+                m: "MÉTODO REDOX", 
+                r: "2MnSO4 + 10CO2 + 1K2SO4 + 8H2O → 2KMnO4 + 5H2C2O4 + 3H2SO4", 
+                p: [
+                    "<b>1. Análisis:</b> El Mn⁺² pasa a Mn⁺⁷ (pierde 5e⁻). El Carbono en CO₂ es +4 y en el ácido oxálico H₂C₂O₄ es +3 (gana 1e⁻ por átomo).",
+                    "<b>2. Semirreacciones:</b> Mn⁺² → Mn⁺⁷ | 2C⁺⁴ → C₂⁺⁶ (2 electrones en juego).",
+                    "<b>3. Coeficientes:</b> Intercambiamos los valores (2 para Mn y 5 para el par de Carbonos).",
+                    "<b>4. Sulfatos:</b> Se ajustan los grupos SO₄ al final usando el K₂SO₄ y H₂SO₄."
+                ] 
+            },
+            "zn(no3)2+ag->zn+agno3": { 
+                m: "MÉTODO REDOX", 
+                r: "1Zn(NO3)2 + 2Ag → 1Zn + 2AgNO3", 
+                p: [
+                    "<b>1. Oxidación:</b> La Plata (Ag⁰) pasa a Ag⁺¹ (pierde 1e⁻).",
+                    "<b>2. Reducción:</b> El Zinc (Zn⁺²) pasa a Zn⁰ (gana 2e⁻).",
+                    "<b>3. Balance:</b> Necesitamos 2 átomos de Plata por cada átomo de Zinc para balancear los electrones.",
+                    "<b>4. Nitratos:</b> El grupo (NO₃) queda balanceado automáticamente al ajustar la Plata."
+                ] 
+            },
+            "co2+h2o->ch4+o2": { 
+                m: "MÉTODO POR TANTEO", 
+                r: "1CO2 + 2H2O → 1CH4 + 2O2", 
+                p: [
+                    "<b>1. Carbono:</b> Ya está igualado (1 en cada lado).",
+                    "<b>2. Hidrógeno:</b> Hay 4 H en el metano (CH₄), colocamos un 2 en el H₂O.",
+                    "<b>3. Oxígeno:</b> Contamos reactivos: 2 (del CO₂) + 2 (del agua) = 4. Colocamos un 2 frente al O₂."
+                ] 
+            },
+            "fe2o3->fe+o2": { 
+                m: "MÉTODO POR TANTEO", 
+                r: "2Fe2O3 → 4Fe + 3O2", 
+                p: [
+                    "<b>1. Oxígeno:</b> Buscamos el mínimo común múltiplo entre 3 y 2, que es 6.",
+                    "<b>2. Ajuste O:</b> Ponemos un 2 frente al Fe₂O₃ y un 3 frente al O₂.",
+                    "<b>3. Hierro:</b> Ahora hay 4 Fe en reactivos (2x2), ponemos un 4 frente al Fe metálico."
+                ] 
+            },
+            "kcl+o2->kclo3": { 
+                m: "MÉTODO POR TANTEO", 
+                r: "2KCl + 3O2 → 2KClO3", 
+                p: [
+                    "<b>1. Oxígeno:</b> Tenemos 2 en reactivos y 3 en productos. Usamos MCM = 6.",
+                    "<b>2. Ajuste O:</b> Colocamos un 3 en el O₂ y un 2 en el KClO₃.",
+                    "<b>3. Potasio y Cloro:</b> Al tener 2 KClO₃, ajustamos con un 2 frente al KCl."
+                ] 
+            },
+            "h3po4->p4o10+h2o": { 
+                m: "MÉTODO POR TANTEO", 
+                r: "4H3PO4 → 1P4O10 + 6H2O", 
+                p: [
+                    "<b>1. Fósforo:</b> Hay 4 P en productos, colocamos un 4 frente al H₃PO₄.",
+                    "<b>2. Hidrógeno:</b> Ahora hay 12 H en reactivos (4x3). Colocamos un 6 frente al H₂O (6x2=12).",
+                    "<b>3. Oxígeno:</b> Verificamos: 16 O en reactivos (4x4) y en productos tenemos 10 + 6 = 16. ¡Balanceado!"
+                ] 
+            }
+        };
+
+        const DB_ESTEQUIO = {
+            "¿cuántos moles de ch4 se necesitan para obtener 10 moles de co2?": { 
+                r: "10 moles de CH4", 
+                p: [
+                    "<b>1. Ecuación Balanceada:</b> CH₄ + 2O₂ → CO₂ + 2H₂O.",
+                    "<b>2. Relación Molar:</b> Según la ecuación, 1 mol de CH₄ produce 1 mol de CO₂ (Relación 1:1).",
+                    "<b>3. Factor de Conversión:</b> 10 moles CO₂ × (1 mol CH₄ / 1 mol CO₂).",
+                    "<b>4. Resultado Final:</b> Se requieren exactamente 10 moles de Metano para la reacción."
+                ] 
+            },
+            "¿cuántos gramos de fe se obtienen de 200g de fe2o3?": { 
+                r: "139.84 g de Fe", 
+                p: [
+                    "<b>1. Ecuación:</b> Fe₂O₃ + 3CO → 2Fe + 3CO₂.",
+                    "<b>2. Masas Molares:</b> Fe₂O₃ = 159.7 g/mol | Fe = 55.85 g/mol.",
+                    "<b>3. Conversión a Moles:</b> 200g Fe₂O₃ / 159.7 g/mol = 1.25 moles de óxido.",
+                    "<b>4. Relación Estequiométrica:</b> 1 mol de Fe₂O₃ produce 2 moles de Fe. Por tanto: 1.25 × 2 = 2.5 moles de Fe.",
+                    "<b>5. Conversión a Gramos:</b> 2.5 moles Fe × 55.85 g/mol = 139.84g."
+                ] 
+            },
+            "¿quién es el reactivo limitante si reaccionan 28g de n2 con 10g de h2?": { 
+                r: "Limitante: N2 | Exceso: 4g H2", 
+                p: [
+                    "<b>1. Ecuación:</b> N₂ + 3H₂ → 2NH₃.",
+                    "<b>2. Cálculo de Moles:</b> 28g N₂ / 28 g/mol = 1 mol. | 10g H₂ / 2 g/mol = 5 moles.",
+                    "<b>3. Proporción Necesaria:</b> 1 mol de N₂ requiere 3 moles de H₂.",
+                    "<b>4. Identificación:</b> Tenemos 5 moles de H₂ pero solo necesitamos 3. El H₂ sobra y el N₂ se consume totalmente.",
+                    "<b>5. Conclusión:</b> N₂ es el Reactivo Limitante. Exceso = 5 - 3 = 2 moles de H₂ (4 gramos)."
+                ] 
+            },
+            "¿cuántos moles de agua se producen con 5 moles de o2?": { 
+                r: "10 moles de H2O", 
+                p: [
+                    "<b>1. Ecuación:</b> 2H₂ + O₂ → 2H₂O.",
+                    "<b>2. Relación Molar:</b> 1 mol de O₂ produce 2 moles de H₂O.",
+                    "<b>3. Cálculo:</b> 5 moles O₂ × (2 moles H₂O / 1 mol O₂).",
+                    "<b>4. Resultado:</b> Se producen 10 moles de agua."
+                ] 
+            },
+            "¿cuál es el rendimiento si se obtuvieron 40g de 50g teóricos?": { 
+                r: "80% de Rendimiento", 
+                p: [
+                    "<b>1. Concepto:</b> El rendimiento es la relación entre lo obtenido realmente y lo calculado teóricamente.",
+                    "<b>2. Fórmula:</b> %R = (Masa Real / Masa Teórica) × 100.",
+                    "<b>3. Aplicación:</b> (40g / 50g) × 100 = 0.8 × 100.",
+                    "<b>4. Conclusión:</b> El proceso tiene un 80% de eficiencia."
+                ] 
+            }
+        };
+
+        const DB_NOMEN = {
+            "acido sulfurico": { 
+                f: "H2SO4", 
+                p: [
+                    "<b>1. Estado de Oxidación:</b> El Azufre actúa con su mayor valencia (+6).",
+                    "<b>2. Formación del Anhídrido:</b> S⁺⁶ + O⁻² resulta en SO₃ (Trióxido de azufre).",
+                    "<b>3. Hidratación:</b> SO₃ + H₂O → H₂SO₄.",
+                    "<b>4. Nombre:</b> El sufijo '-ico' indica la valencia más alta del azufre."
+                ] 
+            },
+            "hidroxido de sodio": { 
+                f: "NaOH", 
+                p: [
+                    "<b>1. Iones:</b> Se combina el catión Sodio (Na⁺¹) con el grupo Hidroxilo (OH⁻¹).",
+                    "<b>2. Cruce de Valencias:</b> Al ser ambas 1, se neutralizan directamente.",
+                    "<b>3. Función:</b> Es una base fuerte (hidróxido) formada por un metal alcalino."
+                ] 
+            },
+            "acido clorhidrico": { 
+                f: "HCl", 
+                p: [
+                    "<b>1. Tipo de Ácido:</b> Es un hidrácido (H + No Metal).",
+                    "<b>2. Estado:</b> El Cloro actúa con su valencia negativa (-1).",
+                    "<b>3. Nomenclatura:</b> El sufijo '-hídrico' indica que el compuesto está en solución acuosa y no contiene oxígeno."
+                ] 
+            },
+            "oxido ferrico": { 
+                f: "Fe2O3", 
+                p: [
+                    "<b>1. Estado de Oxidación:</b> El Hierro actúa con valencia +3 (la mayor).",
+                    "<b>2. Cruce:</b> El +3 del Fe pasa al subíndice del Oxígeno, y el -2 del O pasa al Hierro.",
+                    "<b>3. Nombre:</b> El sufijo '-ico' confirma que se usó la valencia más alta del metal."
+                ] 
+            },
+            "dioxido de carbono": { 
+                f: "CO2", 
+                p: [
+                    "<b>1. Nomenclatura Sistemática:</b> 'Di-' indica dos átomos de Oxígeno.",
+                    "<b>2. Estado:</b> El Carbono actúa con valencia +4.",
+                    "<b>3. Simplificación:</b> Originalmente C₂O₄, se simplifica a CO₂."
+                ] 
+            },
+            "permanganato de potasio": { 
+                f: "KMnO4", 
+                p: [
+                    "<b>1. Anión:</b> El ion permanganato es (MnO₄)⁻¹, donde el Mn tiene valencia +7.",
+                    "<b>2. Catión:</b> Se une al Potasio (K⁺¹).",
+                    "<b>3. Resultado:</b> Es una oxisal neutra altamente oxidante."
+                ] 
+            },
+            "cloruro de sodio": { 
+                f: "NaCl", 
+                p: [
+                    "<b>1. Tipo de Sal:</b> Sal haloidea (Metal + No Metal).",
+                    "<b>2. Iones:</b> Na⁺¹ y Cl⁻¹.",
+                    "<b>3. Enlace:</b> Enlace iónico fuerte que forma una estructura cristalina."
+                ] 
+            },
+            "nitrato de plata": { 
+                f: "AgNO3", 
+                p: [
+                    "<b>1. Radical:</b> El ion Nitrato (NO₃)⁻¹ proviene del ácido nítrico.",
+                    "<b>2. Metal:</b> Se une a la Plata (Ag⁺¹).",
+                    "<b>3. Aplicación:</b> Sal de plata común usada en laboratorios y medicina."
+                ] 
+            },
+            "acido nitrico": { 
+                f: "HNO3", 
+                p: [
+                    "<b>1. Estado:</b> El Nitrógeno actúa con valencia +5.",
+                    "<b>2. Formación:</b> N₂O₅ (Anhídrido nítrico) + H₂O → 2 HNO₃.",
+                    "<b>3. Nomenclatura:</b> El sufijo '-ico' corresponde a la valencia +5 del Nitrógeno."
+                ] 
+            },
+            "hidroxido de calcio": { 
+                f: "Ca(OH)2", 
+                p: [
+                    "<b>1. Metal:</b> El Calcio pertenece al grupo IIA (valencia +2).",
+                    "<b>2. Grupo Funcional:</b> Requiere dos grupos (OH)⁻¹ para neutralizar la carga del calcio.",
+                    "<b>3. Fórmula:</b> Se escribe el paréntesis para indicar que el 2 afecta a todo el grupo hidroxilo."
+                ] 
+            }
+        };
+
+        function comenzar() { 
+            document.getElementById('pantalla-inicio').style.display = 'none'; 
+            document.getElementById('vista-menu').style.display = 'flex'; 
+        }
+
+        function irAPagina(cat) {
+            window.seccion = cat;
+            document.getElementById('vista-menu').style.display = 'none';
+            document.getElementById('vista-trabajo').style.display = 'block';
+            document.getElementById('titulo-seccion').innerText = cat.toUpperCase();
+            document.getElementById('busqueda').value = "";
+            document.getElementById('area-resultado').innerHTML = "";
+            let g = document.getElementById('guia-instruccion');
+            if(cat === "Igualación") {
+                g.innerHTML = "<b>Guía:</b> nh3 -> n2 + h2";
+                document.getElementById('titulo-seccion').style.color = "var(--igualacion)";
+            } else if(cat === "Estequiometría") {
+                g.innerHTML = "<b>Guía:</b> Pregunta sobre moles, gramos o limitantes ";
+                document.getElementById('titulo-seccion').style.color = "var(--estequio)";
+            } else {
+                g.innerHTML = "<b>Guía:</b> Nombre del compuesto";
+                document.getElementById('titulo-seccion').style.color = "var(--nomen)";
+            }
+        }
+
+        function irAMenu() { 
+            document.getElementById('vista-trabajo').style.display = 'none'; 
+            document.getElementById('vista-menu').style.display = 'flex'; 
+        }
+
+        function resolver(fromHistorial = null) {
+            let txt = fromHistorial ? fromHistorial : document.getElementById('busqueda').value.toLowerCase().trim();
+            if(!fromHistorial) document.getElementById('busqueda').value = txt;
+
+            let claveIgu = txt.replace(/\s+/g, "").replace("→", "->").replace("=", "->");
+            let item = null;
+
+            if (window.seccion === "Igualación") item = DB_IGUALACION[claveIgu];
+            else if (window.seccion === "Estequiometría") item = DB_ESTEQUIO[txt];
+            else item = DB_NOMEN[txt.normalize("NFD").replace(/[\u0300-\u036f]/g, "")];
+
+            if (item) {
+                let rFinal = item.r || item.f;
+                let htmlP = item.p.map((p, i) => `<div class="paso">${p}</div>`).join('');
+                document.getElementById('area-resultado').innerHTML = `
+                    <div class="resultado">
+                        <h3 style="color:#94a3b8">ANÁLISIS DE RESULTADO:</h3>
+                        <div class="box-res">${rFinal}</div>
+                        <h4>PROCEDIMIENTO PASO A PASO:</h4>
+                        ${htmlP}
+                    </div>`;
+                if(!fromHistorial) agregarHistorial(txt, rFinal, window.seccion);
+            } else if(!fromHistorial) { alert("Ejercicio no encontrado en la base de datos."); }
+        }
+
+        function agregarHistorial(query, result, seccion) {
+            let lista = document.getElementById('lista-historial');
+            let item = document.createElement('div');
+            item.className = 'historial-item';
+            item.onclick = function() { irAPagina(seccion); resolver(query); };
+            item.innerHTML = `<span><b>${seccion.charAt(0)}:</b> ${query}</span> <span style="color:var(--success)">${result}</span>`;
+            lista.prepend(item);
+            if (lista.children.length > 5) lista.removeChild(lista.lastChild);
+        }
+    </script>
+</body>
+</html>
